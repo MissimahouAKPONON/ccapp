@@ -1,49 +1,969 @@
+'use client';
+
+import { useState } from 'react';
+
 export default function Home() {
+  const [formData, setFormData] = useState({
+    nomComplet: '',
+    email: '',
+    telephone: '',
+    pays: '',
+    projetEnvisage: '',
+    codePromo: ''
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Formulaire soumis:', formData);
+    // Ici vous pouvez ajouter la logique de soumission du formulaire
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-center gap-8 py-32 px-16 bg-white dark:bg-black">
-        <svg
-          viewBox="0 0 69 26"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="fill-black dark:fill-white"
-        >
-          <path d="M13.7917 24.3604C12.4622 25.3549 10.7895 25.8884 8.82032 25.8884C6.66971 25.8884 4.87412 25.3543 3.47587 24.3604H13.7917Z"></path>
-          <path d="M27.8204 24.3604C26.802 25.2894 25.534 25.8884 24.1756 25.8884C22.4188 25.8884 21.02 25.339 20.108 24.3604H27.8204Z"></path>
-          <path d="M44.5726 24.3604C43.0194 25.3511 41.0762 25.8884 38.8367 25.8884C36.5972 25.8884 34.6541 25.3511 33.1008 24.3604H44.5726Z"></path>
-          <path d="M6.10452 21.7838C6.64469 22.5408 7.32257 23.0964 8.12748 23.4234H2.40008C1.94592 22.9414 1.55318 22.3936 1.22435 21.7838H6.10452Z"></path>
-          <path d="M15.9753 21.7838C15.6457 22.3936 15.2602 22.9415 14.8213 23.4234H11.8608C12.7015 23.0973 13.4264 22.543 14.0227 21.7838H15.9753Z"></path>
-          <path d="M23.2016 21.7838C23.3205 22.5267 23.6272 23.0906 24.0875 23.4234H19.4507C19.2008 22.9377 19.0348 22.3887 18.9611 21.7838H23.2016Z"></path>
-          <path d="M29.6415 21.7838C29.3929 22.3649 29.0672 22.9198 28.6798 23.4234H26.2913C26.809 23.0921 27.2884 22.5303 27.6965 21.7838H29.6415Z"></path>
-          <path d="M34.7756 21.7838C35.1876 22.498 35.7076 23.0447 36.3327 23.4234H31.8901C31.3725 22.9406 30.9182 22.3925 30.5327 21.7838H34.7756Z"></path>
-          <path d="M47.1403 21.7838C46.7548 22.3925 46.3005 22.9406 45.7829 23.4234H41.3477C41.9765 23.0447 42.5011 22.4979 42.9178 21.7838H47.1403Z"></path>
-          <path d="M4.97293 19.2072C5.1237 19.8073 5.31836 20.3552 5.55486 20.8468H0.788749C0.585257 20.3346 0.420002 19.7875 0.293988 19.2072H4.97293Z"></path>
-          <path d="M16.9458 19.2072C16.8042 19.7876 16.6278 20.3347 16.4179 20.8468H14.6376C14.9063 20.3562 15.1356 19.8083 15.3244 19.2072H16.9458Z"></path>
-          <path d="M23.146 20.8468H18.9172V19.2072H23.146V20.8468Z"></path>
-          <path d="M33.879 19.2072C33.9937 19.8097 34.1454 20.3562 34.3337 20.8468H30.0171C30.0067 20.8251 29.9961 20.8035 29.9859 20.7817C29.9802 20.8034 29.9741 20.8251 29.9682 20.8468H28.1326C28.3289 20.3505 28.4984 19.8012 28.6354 19.2072H33.879Z"></path>
-          <path d="M48.2582 19.2072C48.1017 19.7867 47.8998 20.3339 47.6561 20.8468H43.3651C43.5558 20.3562 43.71 19.8097 43.8264 19.2072H48.2582Z"></path>
-          <path d="M4.61127 16.6306C4.63883 17.207 4.69545 17.7543 4.78 18.2703H0.128844C0.056725 17.7466 0.0134713 17.1997 0 16.6306H4.61127Z"></path>
-          <path d="M17.2781 17.2464C17.2423 17.5969 17.1958 17.9383 17.1392 18.2703H15.5758C15.6704 17.8506 15.7479 17.4096 15.8073 16.9484L17.2781 17.2464Z"></path>
-          <path d="M23.146 18.2703H18.9172V16.6306H23.146V18.2703Z"></path>
-          <path d="M33.6225 16.6306C33.6374 17.2111 33.6755 17.7576 33.7361 18.2703H28.8183C28.902 17.7493 28.9618 17.2012 28.9946 16.6306H33.6225Z"></path>
-          <path d="M48.643 16.6306C48.6191 17.199 48.5595 17.7459 48.4664 18.2703H43.9719C44.0335 17.7576 44.072 17.211 44.0873 16.6306H48.643Z"></path>
-          <path d="M23.146 6.89115H28.9193V8.56739H23.146V15.6937H18.9172V8.56739H15.8592L16.4324 14.49L14.9983 14.6762C14.0055 9.75933 13.1963 8.00865 9.8132 7.85966C6.45181 7.85968 4.61542 10.5441 4.592 15.6937H0.00268892C0.175472 9.48821 3.32011 6.14613 8.93079 6.14613C9.77653 6.14614 10.7326 6.25781 11.8725 6.51853C13.152 6.78855 14.2702 6.89115 15.697 6.89115C19.7286 6.89112 21.3074 4.20914 22.0796 0H23.146V6.89115Z"></path>
-          <path d="M38.8367 6.14613C44.6383 6.14616 48.4971 9.86614 48.6497 15.6937H44.092C44.0101 10.6034 42.1785 7.97132 38.8367 7.97128C35.5308 7.97128 33.6998 10.6034 33.618 15.6937H29.0235C29.1761 9.86611 33.0351 6.14613 38.8367 6.14613Z"></path>
-          <path
-            fillRule="evenodd"
-            clipRule="evenodd"
-            d="M58.5142 19.14C59.5559 19.14 60.9024 19.5091 60.9532 22.5701H58.3236C57.7138 22.5701 57.3201 22.734 57.3709 23.3763C57.5233 25.2074 57.9934 25.385 58.6413 25.385C59.3145 25.385 59.937 25.18 60.2545 23.9229C60.28 23.8546 60.4706 23.8545 60.5468 23.8545C60.6103 23.8545 60.8389 23.8546 60.8135 23.9229C60.4197 25.6993 59.6702 26 58.6413 26C57.5996 26 55.9862 25.631 55.9862 22.5701C55.9862 19.4954 57.536 19.14 58.5142 19.14ZM58.5142 19.5773C57.9044 19.5773 57.4217 19.9736 57.3455 22.0917H59.5813C59.5051 19.9737 59.1367 19.5773 58.5142 19.5773Z"
-          ></path>
-          <path d="M63.258 19.2631C63.3215 19.2631 63.3342 19.4543 63.3342 19.509C63.3342 19.55 63.3216 19.7276 63.258 19.7276C62.6737 19.7276 62.7118 20.083 62.8262 20.5066C62.9913 21.1899 63.5121 22.9663 63.6137 23.4309C63.6391 23.5676 63.7662 23.5539 63.817 23.4309L65.0238 20.1786C65.0365 20.124 65.1763 20.124 65.2525 20.124C65.3287 20.124 65.4685 20.124 65.4939 20.1786L66.6625 23.4309C66.7006 23.5539 66.8404 23.5539 66.8658 23.4309L67.6661 20.5203C67.7931 20.083 67.8186 19.7276 67.2342 19.7276C67.1834 19.7276 67.1707 19.5773 67.1707 19.509C67.1707 19.427 67.1834 19.2631 67.2342 19.2631H68.9238C68.9746 19.2631 69 19.427 69 19.509C69 19.5773 68.9746 19.7276 68.9238 19.7276C68.3903 19.7276 68.2378 20.1239 68.1235 20.5339C67.9965 20.9438 66.5613 25.8484 66.5482 25.9043C66.5228 25.959 66.4339 25.959 66.3704 25.959C66.3069 25.959 66.2179 25.9317 66.2052 25.9043C66.1036 25.426 65.0619 22.6247 64.9222 22.1054C64.9095 21.9824 64.7443 21.9824 64.7062 22.1191C64.6554 22.2286 63.3347 25.8485 63.3216 25.9043C63.3089 25.959 63.2326 25.959 63.1564 25.959C63.0802 25.959 63.004 25.959 62.9786 25.9043L61.4033 20.5339C61.2763 20.0693 61.1111 19.7276 60.5649 19.7276C60.5268 19.7276 60.5014 19.591 60.5014 19.509C60.5014 19.4133 60.5268 19.2631 60.5649 19.2631H63.258Z"></path>
-          <path d="M53.2441 19.1264C54.0064 19.1264 55.2766 19.3724 55.2766 21.2718V24.5105C55.2766 24.9204 55.3275 25.3167 55.8991 25.3167C55.9499 25.3167 55.9627 25.4807 55.9627 25.549C55.9627 25.631 55.9499 25.795 55.8991 25.795H53.2823C53.2441 25.795 53.2187 25.6584 53.2187 25.5627C53.2187 25.4671 53.2314 25.3167 53.2823 25.3167C53.8666 25.3167 53.892 24.9204 53.892 24.5105V21.5178C53.892 19.9053 53.4347 19.8507 53.0536 19.8507C52.4184 19.8507 52.2024 20.3699 52.0119 20.7525V24.5105C52.0119 24.9341 52.0627 25.3167 52.6598 25.3167C52.7106 25.3167 52.7233 25.508 52.7233 25.549C52.7233 25.6037 52.6979 25.795 52.6598 25.795H49.8777C49.8269 25.795 49.8015 25.6583 49.8015 25.549C49.8015 25.4671 49.8269 25.3168 49.8777 25.3167C50.6526 25.3167 50.7034 24.9068 50.7034 24.5105V20.5476C50.7034 20.0693 50.5764 19.7413 49.8777 19.7413C49.8269 19.7413 49.8015 19.6047 49.8015 19.4954C49.8015 19.3861 49.8269 19.2631 49.8777 19.2631H51.6308C51.8213 19.2631 51.9611 19.3314 51.9992 19.673C52.0119 19.7687 52.0754 19.796 52.1389 19.7276C52.3422 19.4817 52.6598 19.1264 53.2441 19.1264Z"></path>
-          <path d="M48.0394 25.9621H46.8V24.629H48.0394V25.9621Z"></path>
-        </svg>
-        <div className="flex flex-col items-center text-center">
-          <h1 className="max-w-xs text-2xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            Ready for your first task
-          </h1>
+    <div className="min-h-screen bg-white">
+      {/* Section Héro */}
+      <section className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 py-32 px-4 overflow-hidden">
+        <div className="absolute inset-0 opacity-20">
+          <div className="w-full h-full bg-gradient-to-br from-blue-400/5 to-purple-600/5"></div>
         </div>
-      </main>
+        <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-purple-400/20 to-pink-600/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        
+        <div className="relative max-w-7xl mx-auto text-center">
+          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-6 py-3 mb-8">
+            <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+            <span className="text-white/90 text-sm font-medium">Communauté Chrétienne d&apos;Excellence</span>
+          </div>
+          
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 tracking-tight">
+            <span className="bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
+              LE CLUB
+            </span>
+            <br />
+            <span className="bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 bg-clip-text text-transparent">
+              CHRÉTIEN
+            </span>
+          </h1>
+          
+          <p className="text-xl md:text-2xl text-blue-100 mb-12 max-w-5xl mx-auto leading-relaxed font-light">
+            Le Club Chrétien est une association à but non lucratif de frères et sœurs en Christ unis, ayant décidé de se soutenir mutuellement afin d&apos;accomplir les promesses que Dieu a placées sur leurs vies.
+            <br /><br />
+            <span className="text-white font-semibold">Au Club Chrétien, tu ne seras jamais seul dans ta marche.</span> Tu seras soutenu, accompagné et garanti par une communauté chrétienne engagée.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+            <button className="group relative bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-semibold py-4 px-8 rounded-2xl text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:shadow-blue-500/25">
+              <span className="relative z-10">Rejoindre le programme</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-blue-500 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </button>
+            <button className="group relative bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-semibold py-4 px-8 rounded-2xl text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:shadow-green-500/25">
+              <span className="relative z-10">Télécharger l&apos;application</span>
+              <div className="absolute inset-0 bg-gradient-to-r from-green-400 to-emerald-400 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            </button>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20 max-w-4xl mx-auto">
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 hover:bg-white/15 transition-all duration-300">
+              <div className="text-3xl font-bold text-white mb-2">1000+</div>
+              <div className="text-blue-200">Membres actifs</div>
+            </div>
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 hover:bg-white/15 transition-all duration-300">
+              <div className="text-3xl font-bold text-white mb-2">25M</div>
+              <div className="text-blue-200">FCFA de financement</div>
+            </div>
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 hover:bg-white/15 transition-all duration-300">
+              <div className="text-3xl font-bold text-white mb-2">6 mois</div>
+              <div className="text-blue-200">Parcours de formation</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section Qui sommes-nous */}
+      <section className="relative py-32 px-4 bg-gradient-to-b from-white to-slate-50">
+        <div className="absolute inset-0 opacity-40">
+          <div className="w-full h-full bg-gradient-to-br from-blue-50/50 to-purple-50/30"></div>
+        </div>
+        
+        <div className="relative max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-800 rounded-full px-6 py-2 mb-6">
+              <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
+              <span className="text-sm font-semibold">Qui sommes-nous</span>
+            </div>
+            <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-8">
+              Le Club Chrétien, bien plus qu&apos;une{' '}
+              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                association
+              </span>
+            </h2>
+          </div>
+          
+          <div className="grid lg:grid-cols-3 gap-12 items-center">
+            <div className="lg:col-span-2 space-y-8">
+              <div className="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
+                <div className="flex items-start gap-4">
+                  <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">Fondé sur la foi</h3>
+                    <p className="text-gray-600 leading-relaxed">
+                      Le Club Chrétien est une communauté chrétienne d&apos;entraide, fondée sur la foi, la solidarité et la responsabilité mutuelle.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
+                <div className="flex items-start gap-4">
+                  <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">Unité fraternelle</h3>
+                    <p className="text-gray-600 leading-relaxed">
+                      Nous sommes des frères et sœurs en Christ unis qui ont décidé de se porter garants les uns pour les autres afin de réaliser leurs projets de vie, professionnels et spirituels.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
+                <div className="flex items-start gap-4">
+                  <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center">
+                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-gray-900 mb-3">Mission transformatrice</h3>
+                    <p className="text-gray-600 leading-relaxed">
+                      Notre mission est de transformer la foi en actions concrètes, en permettant à chaque membre de bâtir son avenir avec le soutien de la communauté.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="lg:col-span-1">
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-3xl blur-xl"></div>
+                <div className="relative bg-gradient-to-br from-white to-gray-50 rounded-3xl p-8 border border-gray-200">
+                  <div className="text-center">
+                    <div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                      <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                      </svg>
+                    </div>
+                    <h4 className="text-2xl font-bold text-gray-900 mb-4">Notre Vision</h4>
+                    <p className="text-gray-600 text-lg leading-relaxed">
+                      Créer une génération de leaders chrétiens qui transforment le monde des affaires par leurs valeurs et leur excellence.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section Vision */}
+      <section className="relative py-32 px-4 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-yellow-400/10 to-orange-500/10 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-br from-blue-400/10 to-purple-500/10 rounded-full blur-3xl animate-pulse delay-700"></div>
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-white/5 to-transparent rounded-full blur-3xl"></div>
+        </div>
+        
+        <div className="relative max-w-7xl mx-auto text-center">
+          <div className="mb-12">
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-6 py-3 mb-8">
+              <div className="w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+              <span className="text-white/90 text-sm font-medium">Notre Vision</span>
+            </div>
+          </div>
+          
+          <div className="relative">
+            <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-12 leading-tight">
+              <span className="bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 bg-clip-text text-transparent animate-pulse">
+                SE SOUTENIR
+              </span>
+              <br />
+              <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                POUR ACCOMPLIR
+              </span>
+              <br />
+              <span className="bg-gradient-to-r from-green-400 via-teal-400 to-blue-400 bg-clip-text text-transparent">
+                CE QUE DIEU A DIT
+              </span>
+              <br />
+              <span className="bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 bg-clip-text text-transparent">
+                SUR NOS VIES
+              </span>
+            </h2>
+            
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 animate-shimmer"></div>
+          </div>
+          
+          <p className="text-xl md:text-2xl text-blue-100 max-w-4xl mx-auto leading-relaxed font-light">
+            Une vision qui transcende les limites humaines pour embraceer l&apos;infini de Dieu.
+          </p>
+          
+          <div className="flex justify-center items-center gap-8 mt-16">
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 bg-yellow-400 rounded-full animate-bounce"></div>
+              <div className="w-2 h-2 bg-orange-400 rounded-full animate-bounce delay-100"></div>
+              <div className="w-1 h-1 bg-red-400 rounded-full animate-bounce delay-200"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section Objectifs */}
+      <section className="relative py-32 px-4 bg-gradient-to-b from-slate-50 to-white">
+        <div className="absolute inset-0 opacity-50">
+          <div className="w-full h-full bg-gradient-to-br from-blue-50/30 to-purple-50/20"></div>
+        </div>
+        
+        <div className="relative max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-800 rounded-full px-6 py-2 mb-6">
+              <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
+              <span className="text-sm font-semibold">Nos Objectifs</span>
+            </div>
+            <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-8">
+              Objectifs du{' '}
+              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                Programme Starter
+              </span>
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Le programme a pour objectifs de :
+            </p>
+          </div>
+          
+          <div className="grid lg:grid-cols-2 xl:grid-cols-3 gap-8">
+            <div className="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 hover:border-gray-200 transform hover:-translate-y-2">
+              <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="relative">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-50 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <div className="text-blue-600">
+                    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors duration-300">
+                  Accompagnement personnalisé
+                </h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Accompagner chaque membre dans la mise en place concrète de son projet
+                </p>
+                <div className="mt-6">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-600 rounded-full text-sm font-medium">
+                    <div className="w-2 h-2 bg-current rounded-full animate-pulse"></div>
+                    Objectif 1
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 hover:border-gray-200 transform hover:-translate-y-2">
+              <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 to-emerald-500/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="relative">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-green-50 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <div className="text-green-600">
+                    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-4 group-hover:text-green-600 transition-colors duration-300">
+                  Réseaux d&apos;entraide
+                </h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Créer des réseaux solides et des équipes d&apos;entraide chrétiennes
+                </p>
+                <div className="mt-6">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-50 text-green-600 rounded-full text-sm font-medium">
+                    <div className="w-2 h-2 bg-current rounded-full animate-pulse"></div>
+                    Objectif 2
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 hover:border-gray-200 transform hover:-translate-y-2">
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-pink-500/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="relative">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-purple-50 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <div className="text-purple-600">
+                    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-4 group-hover:text-purple-600 transition-colors duration-300">
+                  Formation entrepreneuriale
+                </h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Former les membres aux principes de base de l&apos;entrepreneuriat
+                </p>
+                <div className="mt-6">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-purple-50 text-purple-600 rounded-full text-sm font-medium">
+                    <div className="w-2 h-2 bg-current rounded-full animate-pulse"></div>
+                    Objectif 3
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 hover:border-gray-200 transform hover:-translate-y-2">
+              <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/5 to-orange-500/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="relative">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-yellow-50 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <div className="text-yellow-600">
+                    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-4 group-hover:text-yellow-600 transition-colors duration-300">
+                  Financement collaboratif
+                </h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Faciliter l&apos;accès à un fonds de démarrage par un modèle collaboratif
+                </p>
+                <div className="mt-6">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-yellow-50 text-yellow-600 rounded-full text-sm font-medium">
+                    <div className="w-2 h-2 bg-current rounded-full animate-pulse"></div>
+                    Objectif 4
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 hover:border-gray-200 transform hover:-translate-y-2">
+              <div className="absolute inset-0 bg-gradient-to-br from-red-500/5 to-pink-500/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="relative">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-red-50 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <div className="text-red-600">
+                    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-4 group-hover:text-red-600 transition-colors duration-300">
+                  Leadership chrétien
+                </h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Développer le leadership chrétien dans les affaires
+                </p>
+                <div className="mt-6">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-50 text-red-600 rounded-full text-sm font-medium">
+                    <div className="w-2 h-2 bg-current rounded-full animate-pulse"></div>
+                    Objectif 5
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 hover:border-gray-200 transform hover:-translate-y-2">
+              <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 to-blue-500/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="relative">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-indigo-50 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <div className="text-indigo-600">
+                    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-4 group-hover:text-indigo-600 transition-colors duration-300">
+                  Impact mesurable
+                </h3>
+                <p className="text-gray-600 leading-relaxed">
+                  Assurer un suivi et une évaluation continue des progrès
+                </p>
+                <div className="mt-6">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-600 rounded-full text-sm font-medium">
+                    <div className="w-2 h-2 bg-current rounded-full animate-pulse"></div>
+                    Objectif 6
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section Parcours du membre */}
+      <section className="relative py-32 px-4 bg-gradient-to-b from-white to-gray-50">
+        <div className="absolute inset-0 opacity-30">
+          <div className="w-full h-full bg-gradient-to-br from-blue-50/30 to-purple-50/20"></div>
+        </div>
+        
+        <div className="relative max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <div className="inline-flex items-center gap-2 bg-purple-100 text-purple-800 rounded-full px-6 py-2 mb-6">
+              <span className="w-2 h-2 bg-purple-600 rounded-full"></span>
+              <span className="text-sm font-semibold">Le Parcours</span>
+            </div>
+            <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-8">
+              Le parcours du{' '}
+              <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                participant
+              </span>
+            </h2>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              {
+                step: "1",
+                title: "Choix du Business",
+                description: "Le participant sélectionne le projet ou le secteur d&apos;activité sur lequel il souhaite être accompagné pendant six (6) mois.",
+                color: "from-blue-500 to-blue-600",
+                bgColor: "bg-blue-50",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                  </svg>
+                )
+              },
+              {
+                step: "2",
+                title: "Formation et accompagnement",
+                description: "Un programme de formation adapté est mis en place avec des sessions régulières animées par des mentors.",
+                color: "from-green-500 to-emerald-600",
+                bgColor: "bg-green-50",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                )
+              },
+              {
+                step: "3",
+                title: "Constitution d&apos;équipe",
+                description: "Chaque participant constitue une équipe de 6 personnes, également inscrites au programme Starter.",
+                color: "from-purple-500 to-pink-600",
+                bgColor: "bg-purple-50",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                )
+              },
+              {
+                step: "4",
+                title: "Élargissement du réseau",
+                description: "Chaque membre aide à son tour ses 6 membres à constituer leur propre équipe, créant ainsi un réseau de croissance et de soutien mutuel.",
+                color: "from-orange-500 to-red-600",
+                bgColor: "bg-orange-50",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                  </svg>
+                )
+              }
+            ].map((item, index) => (
+              <div key={index} className="group relative">
+                <div className="bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 hover:border-gray-200 transform hover:-translate-y-2 h-full">
+                  <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  
+                  <div className="relative">
+                    <div className={`inline-flex items-center justify-center w-20 h-20 ${item.bgColor} rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                      <div className={`bg-gradient-to-br ${item.color} text-white p-2 rounded-xl`}>
+                        {item.icon}
+                      </div>
+                    </div>
+                    
+                    <div className="absolute -top-3 -right-3">
+                      <div className={`w-12 h-12 bg-gradient-to-br ${item.color} rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg`}>
+                        {item.step}
+                      </div>
+                    </div>
+                    
+                    <h3 className="text-xl font-bold text-gray-900 mb-4 group-hover:text-purple-600 transition-colors duration-300">
+                      {item.title}
+                    </h3>
+                    
+                    <p className="text-gray-600 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section Progression et Grade RCBO */}
+      <section className="relative py-32 px-4 bg-gradient-to-br from-slate-900 via-purple-900 to-pink-900 overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-yellow-400/20 to-orange-500/20 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-br from-pink-400/20 to-red-500/20 rounded-full blur-3xl animate-pulse delay-700"></div>
+        </div>
+        
+        <div className="relative max-w-6xl mx-auto text-center">
+          <div className="mb-12">
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-6 py-3 mb-8">
+              <div className="w-2 h-2 bg-yellow-400 rounded-full animate-pulse"></div>
+              <span className="text-white/90 text-sm font-medium">Reconnaissance</span>
+            </div>
+          </div>
+          
+          <h2 className="text-4xl md:text-6xl font-bold text-white mb-8">
+            Progression et{' '}
+            <span className="bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 bg-clip-text text-transparent">
+              reconnaissance
+            </span>
+          </h2>
+          
+          <p className="text-xl text-purple-100 mb-16 max-w-3xl mx-auto leading-relaxed">
+            Une fois les critères remplis (formation validée et équipe complète), le participant lève les fonds et obtient le grade officiel :
+          </p>
+          
+          <div className="relative max-w-4xl mx-auto">
+            <div className="bg-gradient-to-br from-yellow-400/20 via-orange-500/20 to-red-500/20 backdrop-blur-sm border border-yellow-400/30 rounded-3xl p-12 shadow-2xl">
+              <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/10 to-orange-500/10 rounded-3xl"></div>
+              
+              <div className="relative">
+                <div className="flex justify-center mb-8">
+                  <div className="w-24 h-24 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center shadow-2xl">
+                    <svg className="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                    </svg>
+                  </div>
+                </div>
+                
+                <h3 className="text-4xl md:text-6xl font-bold mb-6">
+                  <span className="bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 bg-clip-text text-transparent">
+                    Rising Christian Business Owner
+                  </span>
+                </h3>
+                
+                <h4 className="text-2xl md:text-3xl font-semibold text-yellow-300 mb-6">
+                  (RCBO)
+                </h4>
+                
+                <p className="text-xl text-purple-100 leading-relaxed max-w-3xl mx-auto">
+                  Ce grade reconnaît son engagement, sa discipline et ses capacités de leadership au sein de la communauté chrétienne des affaires.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section Avantages */}
+      <section className="relative py-32 px-4 bg-gradient-to-b from-white to-blue-50">
+        <div className="absolute inset-0 opacity-40">
+          <div className="w-full h-full bg-gradient-to-br from-blue-50/50 to-purple-50/30"></div>
+        </div>
+        
+        <div className="relative max-w-7xl mx-auto">
+          <div className="text-center mb-20">
+            <div className="inline-flex items-center gap-2 bg-green-100 text-green-800 rounded-full px-6 py-2 mb-6">
+              <span className="w-2 h-2 bg-green-600 rounded-full"></span>
+              <span className="text-sm font-semibold">Nos Avantages</span>
+            </div>
+            <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-8">
+              Pourquoi rejoindre le{' '}
+              <span className="bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
+                Club Chrétien ?
+              </span>
+            </h2>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                title: "Accès à un réseau chrétien engagé",
+                description: "Rejoignez une communauté de frères et sœurs unis dans la foi et les affaires.",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+                ),
+                color: "from-blue-500 to-blue-600",
+                bgColor: "bg-blue-50",
+                textColor: "text-blue-600"
+              },
+              {
+                title: "Formation pratique et spirituelle",
+                description: "Développez vos compétences entrepreneuriales tout en growant spirituellement.",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                ),
+                color: "from-green-500 to-emerald-600",
+                bgColor: "bg-green-50",
+                textColor: "text-green-600"
+              },
+              {
+                title: "Accompagnement personnalisé",
+                description: "Bénéficiez du soutien de mentors expérimentés et de la communauté.",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                ),
+                color: "from-purple-500 to-pink-600",
+                bgColor: "bg-purple-50",
+                textColor: "text-purple-600"
+              },
+              {
+                title: "Garantie communautaire pour l&apos;accès au financement",
+                description: "Accédez à des financements grâce au soutien et à la garantie de la communauté.",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                ),
+                color: "from-yellow-500 to-orange-600",
+                bgColor: "bg-yellow-50",
+                textColor: "text-yellow-600"
+              },
+              {
+                title: "Développement personnel et professionnel",
+                description: "Évoluez dans tous les aspects de votre vie avec le soutien de vos frères.",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                ),
+                color: "from-red-500 to-pink-600",
+                bgColor: "bg-red-50",
+                textColor: "text-red-600"
+              },
+              {
+                title: "Croissance dans la foi et dans les affaires",
+                description: "Alignez votre succès professionnel avec vos valeurs spirituelles.",
+                icon: (
+                  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                ),
+                color: "from-indigo-500 to-blue-600",
+                bgColor: "bg-indigo-50",
+                textColor: "text-indigo-600"
+              }
+            ].map((item, index) => (
+              <div key={index} className="group bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100 hover:border-gray-200 transform hover:-translate-y-2">
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                
+                <div className="relative">
+                  <div className={`inline-flex items-center justify-center w-16 h-16 ${item.bgColor} rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                    <div className={item.textColor}>
+                      {item.icon}
+                    </div>
+                  </div>
+                  
+                  <h3 className="text-xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors duration-300">
+                    {item.title}
+                  </h3>
+                  
+                  <p className="text-gray-600 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section Application mobile */}
+      <section className="relative py-32 px-4 bg-gradient-to-b from-gray-50 to-white">
+        <div className="absolute inset-0 opacity-30">
+          <div className="w-full h-full bg-gradient-to-br from-green-50/30 to-blue-50/20"></div>
+        </div>
+        
+        <div className="relative max-w-6xl mx-auto">
+          <div className="text-center mb-20">
+            <div className="inline-flex items-center gap-2 bg-green-100 text-green-800 rounded-full px-6 py-2 mb-6">
+              <span className="w-2 h-2 bg-green-600 rounded-full"></span>
+              <span className="text-sm font-semibold">Digital</span>
+            </div>
+            <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-8">
+              Le Club Chrétien en{' '}
+              <span className="bg-gradient-to-r from-green-600 to-blue-600 bg-clip-text text-transparent">
+                version digitale
+              </span>
+            </h2>
+          </div>
+          
+          <div className="max-w-4xl mx-auto">
+            <div className="space-y-8">
+              {[
+                {
+                  step: "1",
+                  title: "Choisis une activité génératrice de revenus",
+                  color: "from-green-500 to-emerald-600"
+                },
+                {
+                  step: "2",
+                  title: "Crée ton business plan en quelques clics avec l&apos;application mobile Club Chrétien",
+                  color: "from-blue-500 to-purple-600"
+                },
+                {
+                  step: "3",
+                  title: "Soumets ton dossier directement sur la plateforme",
+                  color: "from-purple-500 to-pink-600"
+                },
+                {
+                  step: "4",
+                  title: "L&apos;intelligence artificielle analyse ton implication et ton impact dans la communauté",
+                  color: "from-yellow-500 to-orange-600"
+                },
+                {
+                  step: "5",
+                  title: "Ton score de confiance détermine le montant du financement garanti par le Club, jusqu&apos;à 25 000 000 FCFA, auprès des banques partenaires",
+                  color: "from-red-500 to-pink-600"
+                }
+              ].map((item, index) => (
+                <div key={index} className="group flex items-start gap-6 bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100">
+                  <div className="flex-shrink-0">
+                    <div className={`w-16 h-16 bg-gradient-to-br ${item.color} rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                      {item.step}
+                    </div>
+                  </div>
+                  <div className="flex-1 pt-4">
+                    <p className="text-lg text-gray-700 leading-relaxed group-hover:text-gray-900 transition-colors duration-300">
+                      {item.title}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section Rejoindre le programme */}
+      <section className="relative py-32 px-4 bg-gradient-to-b from-white to-gray-50">
+        <div className="absolute inset-0 opacity-30">
+          <div className="w-full h-full bg-gradient-to-br from-blue-50/30 to-purple-50/20"></div>
+        </div>
+        
+        <div className="relative max-w-4xl mx-auto text-center">
+          <div className="mb-12">
+            <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-800 rounded-full px-6 py-2 mb-6">
+              <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
+              <span className="text-sm font-semibold">Inscription</span>
+            </div>
+          </div>
+          
+          <h2 className="text-4xl md:text-6xl font-bold text-gray-900 mb-8">
+            Rejoindre le{' '}
+            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              Programme Starter
+            </span>
+          </h2>
+          
+          <p className="text-xl text-gray-700 mb-8">
+            L&apos;inscription est gratuite.
+          </p>
+          
+          <p className="text-lg text-gray-700 mb-12">
+            Pour rejoindre le programme :
+          </p>
+          
+          <div className="space-y-6 text-left max-w-2xl mx-auto">
+            {[
+              "Remplis le formulaire d&apos;inscription",
+              "Participe à un entretien initial avec un mentor ou un frère ayant le grade RCBO",
+              "Accède à l&apos;application mobile gratuitement",
+              "Commence ton parcours de transformation"
+            ].map((item, index) => (
+              <div key={index} className="flex items-start gap-4 group">
+                <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold group-hover:scale-110 transition-transform duration-300">
+                  {index + 1}
+                </div>
+                <span className="text-lg text-gray-700 pt-2 group-hover:text-gray-900 transition-colors duration-300">
+                  {item}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Formulaire d'inscription */}
+      <section className="relative py-32 px-4 bg-gradient-to-b from-gray-50 to-white">
+        <div className="absolute inset-0 opacity-30">
+          <div className="w-full h-full bg-gradient-to-br from-blue-50/30 to-purple-50/20"></div>
+        </div>
+        
+        <div className="relative max-w-2xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-800 rounded-full px-6 py-2 mb-6">
+              <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
+              <span className="text-sm font-semibold">Inscription</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+              S&apos;inscrire au{' '}
+              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                Club Chrétien
+              </span>
+            </h2>
+          </div>
+          
+          <form onSubmit={handleSubmit} className="bg-white rounded-3xl p-8 shadow-xl border border-gray-100">
+            <div className="space-y-6">
+              <div>
+                <label htmlFor="nomComplet" className="block text-sm font-medium text-gray-700 mb-2">
+                  Nom complet *
+                </label>
+                <input
+                  type="text"
+                  id="nomComplet"
+                  name="nomComplet"
+                  required
+                  value={formData.nomComplet}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                  placeholder="Votre nom complet"
+                />
+              </div>
+              
+              <div>
+                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                  Email *
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  value={formData.email}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                  placeholder="votre@email.com"
+                />
+              </div>
+              
+              <div>
+                <label htmlFor="telephone" className="block text-sm font-medium text-gray-700 mb-2">
+                  Téléphone *
+                </label>
+                <input
+                  type="tel"
+                  id="telephone"
+                  name="telephone"
+                  required
+                  value={formData.telephone}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                  placeholder="+221 XX XXX XX XX"
+                />
+              </div>
+              
+              <div>
+                <label htmlFor="pays" className="block text-sm font-medium text-gray-700 mb-2">
+                  Pays *
+                </label>
+                <input
+                  type="text"
+                  id="pays"
+                  name="pays"
+                  required
+                  value={formData.pays}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                  placeholder="Votre pays"
+                />
+              </div>
+              
+              <div>
+                <label htmlFor="projetEnvisage" className="block text-sm font-medium text-gray-700 mb-2">
+                  Projet envisagé *
+                </label>
+                <textarea
+                  id="projetEnvisage"
+                  name="projetEnvisage"
+                  required
+                  rows={4}
+                  value={formData.projetEnvisage}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300 resize-none"
+                  placeholder="Décris ton projet ou secteur d&apos;activité..."
+                />
+              </div>
+              
+              <div>
+                <label htmlFor="codePromo" className="block text-sm font-medium text-gray-700 mb-2">
+                  Code promo (facultatif)
+                </label>
+                <input
+                  type="text"
+                  id="codePromo"
+                  name="codePromo"
+                  value={formData.codePromo}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
+                  placeholder="Code promo si applicable"
+                />
+              </div>
+              
+              <div className="text-sm text-gray-600 mb-8 bg-blue-50 p-4 rounded-xl">
+                En t&apos;inscrivant, tu acceptes de rejoindre une communauté chrétienne fondée sur la foi, la solidarité et la responsabilité mutuelle.
+              </div>
+              
+              <button
+                type="submit"
+                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-4 px-8 rounded-xl text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-xl"
+              >
+                S&apos;inscrire et télécharger l&apos;application
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      {/* Message de conclusion */}
+      <section className="relative py-32 px-4 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 overflow-hidden">
+        <div className="absolute inset-0">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-blue-400/20 to-purple-600/20 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-br from-purple-400/20 to-pink-600/20 rounded-full blur-3xl animate-pulse delay-700"></div>
+        </div>
+        
+        <div className="relative max-w-4xl mx-auto text-center">
+          <h2 className="text-4xl md:text-6xl font-bold text-white mb-8 leading-tight">
+            Au Club Chrétien,
+            <br />
+            <span className="bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 bg-clip-text text-transparent">
+              tu ne marches pas seul.
+            </span>
+          </h2>
+          
+          <p className="text-xl md:text-2xl text-blue-100 leading-relaxed mb-12">
+            Tu marches avec des frères et sœurs qui croient en toi, qui prient pour toi et qui s&apos;engagent à te soutenir pour accomplir ce que Dieu a promis sur ta vie.
+          </p>
+          
+          <div className="flex justify-center">
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-8 py-4">
+              <p className="text-white/90 font-medium">
+                Ensemble vers l&apos;excellence
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
